@@ -418,12 +418,13 @@ function ArtisanSpotlight() {
 /* Factory photo essay — masonry-style grid */
 function FactoryEssay() {
     const images = [
-        { src: "/images/banner/banner-1.png", alt: "Warp yarns stretched across the loom frame", span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-square" },
-        { src: "/images/fabric/silk.jpeg", alt: "Raw silk skeins before dyeing", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/fabric/ikat.jpeg", alt: "Ikat resist-dyed warp yarns", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/banner/banner-3.png", alt: "Artisan checking fell of cloth", span: "lg:col-span-1 lg:row-span-2", aspect: "aspect-[3/5]" },
-        { src: "/images/fabric/cotton.jpeg", alt: "Cotton fabric off the loom", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/fabric/linen.jpeg", alt: "Finished linen before finishing unit", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
+        { src: "/images/gallery/titico-swatch-board.webp", alt: "Titico fabric swatch board with stacked linen colour samples", span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-square" },
+        { src: "/images/gallery/floral-curtains.webp", alt: "Floral printed curtain fabrics in rose, yellow, and sage hanging side by side", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
+        { src: "/images/gallery/floral-swatch-closeup.webp", alt: "Close-up of a floral woven swatch at the edge of a sample stack", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
+        { src: "/images/gallery/hands-herringbone-roll.webp", alt: "Hands tying a ribbon around a herringbone fabric roll", span: "lg:col-span-1 lg:row-span-2", aspect: "aspect-[3/5]" },
+        { src: "/images/gallery/swatch-card.webp", alt: "Row of Titico fabric swatch cards hanging in the sample library", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
+        { src: "/images/gallery/colour-swatches.webp", alt: "Stacked colour swatches in beige, aqua, lime, and pink", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
+        { src: "/images/gallery/natural-drapes.webp", alt: "Natural textured drapes in beige and ivory hanging together", span: "lg:col-span-1 lg:row-span-2", aspect: "aspect-[3/5]" },
     ];
 
     return (
@@ -453,6 +454,7 @@ function FactoryEssay() {
                                     src={img.src}
                                     alt={img.alt}
                                     fill
+                                    sizes="(max-width: 1024px) 50vw, 50vw"
                                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/30 transition-colors duration-500" />
