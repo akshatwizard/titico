@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
         const { error } = await resend.emails.send({
             from: "Titico Textiles <titico.webadmin@wizards.co.in>",
             to: ["titico.webadmin@wizards.co.in"],
-            cc: ["akshat.gd@gmail.com"],
+            cc: ["akshat.gd@gmail.com", "jrservices.digital@gmail.com"],
             replyTo: email,
             subject: `[${type}] from ${name}${company ? ` — ${company}` : ""}`,
             html: `
