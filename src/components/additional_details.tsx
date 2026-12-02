@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Section from "./ui/section";
 import Wrapper from "./ui/wrapper";
 import { steps } from "../constant/additional_details";
@@ -36,47 +37,56 @@ export default function ManufacturingProcess() {
                         return (
                             <div
                                 key={idx}
-                                className={`flex flex-col gap-4 p-7 cursor-pointer transition-colors duration-200 bg-white hover:bg-[#fffdf9]`}
+                                tabIndex={0}
+                                className="group relative flex flex-col gap-4 p-7 cursor-pointer overflow-hidden bg-dark outline-none transition-transform duration-700 ease-out hover:-translate-y-1 hover:z-10 hover:shadow-[0_16px_32px_rgba(0,0,0,0.35)] focus-visible:-translate-y-1 focus-visible:z-10 focus-visible:shadow-[0_16px_32px_rgba(0,0,0,0.35)] active:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none motion-reduce:focus-visible:translate-y-0 motion-reduce:active:translate-y-0"
                             >
-                                {/* Top row */}
-                                <div className="flex items-start justify-between">
-                                    <span className={`font-mono text-[11px] font-bold tracking-wider text-gold/60`}>
-                                        {step.num}
-                                    </span>
-                                    <span className="font-mono text-[9px] font-bold tracking-widest uppercase text-gold border border-gold/30 bg-gold/8 px-2 py-1 rounded">
-                                        {step.tag}
-                                    </span>
-                                </div>
+                                <Image
+                                    src={step.image}
+                                    alt={step.name}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08] group-focus-visible:scale-[1.08] group-active:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100 motion-reduce:group-active:scale-100"
+                                />
+                                <div
+                                    aria-hidden
+                                    className="absolute inset-0 z-[1] bg-gradient-to-t from-black/88 via-black/72 to-black/50 transition-opacity duration-700 group-hover:opacity-80 group-focus-visible:opacity-80 group-active:opacity-80 motion-reduce:transition-none"
+                                />
 
-                                {/* Icon */}
-                                <div className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-all duration-200 bg-gold/8 border-gold/18`}>
-                                    <step.icon size={20} strokeWidth={1.5} className="text-gold" />
-                                </div>
-
-                                {/* Name */}
-                                <span className={`font-mono text-[13px] font-bold tracking-wide transition-colors $text-dark`}>
-                                    {step.name}
-                                </span>
-
-                                {/* Divider */}
-                                <div className={`h-px bg-gold/15`} />
-
-                                {/* Body */}
-                                <p className={`text-[.82rem] leading-relaxed text-sub`}>
-                                    {step.body}
-                                </p>
-
-                                {/* Pills */}
-                                <div className="flex flex-wrap gap-1.5">
-                                    {step.pills.map((p, i) => (
-                                        <span
-                                            key={i}
-                                            className={`font-mono text-[8.5px] font-bold tracking-wider uppercase px-2 py-1 rounded border bg-gold/7 text-sub border-gold/15"
-                                            `}
-                                        >
-                                            {p}
+                                <div className="relative z-10 flex flex-col gap-4">
+                                    {/* Top row */}
+                                    <div className="flex items-start justify-between">
+                                        <span className="font-mono text-[11px] font-bold tracking-wider text-gold">
+                                            {step.num}
                                         </span>
-                                    ))}
+                                        <span className="font-mono text-[9px] font-bold tracking-widest uppercase text-gold border border-gold/45 bg-black/35 px-2 py-1 rounded">
+                                            {step.tag}
+                                        </span>
+                                    </div>
+
+                                    {/* Name */}
+                                    <span className="font-mono text-[13px] font-bold tracking-wide text-cream">
+                                        {step.name}
+                                    </span>
+
+                                    {/* Divider */}
+                                    <div className="h-px bg-gold/35" />
+
+                                    {/* Body */}
+                                    <p className="text-[.82rem] leading-relaxed text-cream/90">
+                                        {step.body}
+                                    </p>
+
+                                    {/* Pills */}
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {step.pills.map((p, i) => (
+                                            <span
+                                                key={i}
+                                                className="font-mono text-[8.5px] font-bold tracking-wider uppercase px-2 py-1 rounded border bg-black/35 text-gold border-gold/40"
+                                            >
+                                                {p}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         );
