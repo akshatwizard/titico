@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     description:
       "From a single loom in 1978 to a $25M export house — the Titico story of craft, quality and global trade.",
     url: "https://www.titicoexports.com/legacy",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com/legacy",

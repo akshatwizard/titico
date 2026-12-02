@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     description:
       "Skill passed hand to hand — explore the traditional weaving craft behind every Titico fabric.",
     url: "https://www.titicoexports.com/craft",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com/craft",

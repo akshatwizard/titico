@@ -40,6 +40,7 @@ export default function View() {
                                 alt="Traditional textile weaving — then"
                                 width={1080}
                                 height={800}
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                                 className="w-full h-80 lg:h-90 object-cover"
                             />
                             {/* Subtle dark vignette at bottom */}
@@ -86,6 +87,7 @@ export default function View() {
                                 alt="Modern textile production — now"
                                 width={1080}
                                 height={800}
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                                 className="w-full h-80 lg:h-90 object-cover"
                             />
                             <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(to_top,rgba(28,26,23,0.5),transparent)]" />

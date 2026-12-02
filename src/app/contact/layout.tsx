@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     description:
       "Begin the conversation — request samples, bulk quotes or custom fabric development from our export team in Varanasi.",
     url: "https://www.titicoexports.com/contact",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com/contact",

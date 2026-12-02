@@ -68,6 +68,7 @@ export default function Ads() {
                                     src={ad.image}
                                     fill
                                     alt={ad.title}
+                                    sizes="(min-width: 768px) 50vw, 100vw"
                                     className="object-cover object-center"
                                 />
                             </div>

@@ -22,7 +22,7 @@ export default function CtaBanner() {
                             src={"/images/ads/banner.png"}
                             alt='Background'
                             fill
-                            priority
+                            sizes="(min-width: 1280px) 80rem, 100vw"
                             className='object-cover object-center scale-[1.02]'
                         />
 

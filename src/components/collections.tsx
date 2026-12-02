@@ -84,6 +84,7 @@ export default function Collections() {
                                         alt={item.title}
                                         width={800}
                                         height={500}
+                                        sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                                         className={`w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 ${isFeatured(idx) ? 'h-80' : 'h-64'
                                             }`}
                                     />

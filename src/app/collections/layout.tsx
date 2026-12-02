@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     description:
       "Premium jacquard, linen, mulberry silk, tussar and embroidery fabrics crafted for global fashion and home textile markets.",
     url: "https://www.titicoexports.com/collections",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com/collections",
