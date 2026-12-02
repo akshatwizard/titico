@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Section from "@/src/components/ui/section";
 import Wrapper from "@/src/components/ui/wrapper";
-import { numbers, artisans, looms, stages } from "@/src/constant/data"
+import { numbers, looms, stages } from "@/src/constant/data"
 import PageCtaButtons from "@/src/components/page_cta_buttons";
 import { FadeUp } from "@/src/lib/fade_up";
 
@@ -312,10 +312,48 @@ function LoomTypes() {
     );
 }
 
-/* Artisan spotlight */
-function ArtisanSpotlight() {
-    const [activeArtisan, setActiveArtisan] = useState(0);
-    const a = artisans[activeArtisan];
+/* From Yarn to Dispatch — replaces the Artisans spotlight.
+   Step titles as requested. One-line descriptions are first sentences
+   already used on the homepage process cards (src/constant/additional_details.ts). */
+function YarnToDispatch() {
+    const processSteps = [
+        {
+            num: "01",
+            name: "Yarn sourcing",
+            image: "/images/process/yarn-sourcing.webp",
+            body: "Long-staple cotton, viscose, and blended yarns sourced from certified mills only.",
+        },
+        {
+            num: "02",
+            name: "Warping",
+            image: "/images/process/warping.webp",
+            body: "Thousands of ends wound in perfect parallel tension.",
+        },
+        {
+            num: "03",
+            name: "Weaving",
+            image: "/images/process/weaving.webp",
+            body: "120-loom floor running Jacquard, rapier, and dobby constructions simultaneously.",
+        },
+        {
+            num: "04",
+            name: "Dyeing",
+            image: "/images/process/dyeing-finishing.webp",
+            body: "Reactive, vat, and pigment dyeing lines.",
+        },
+        {
+            num: "05",
+            name: "Quality check",
+            image: "/images/process/quality-check.webp",
+            body: "Four-point inspection on every metre.",
+        },
+        {
+            num: "06",
+            name: "Packing",
+            image: "/images/process/export-packing.webp",
+            body: "QR-coded lot traceability, poly-wrap, and buyer-spec palletising.",
+        },
+    ];
 
     return (
         <Section className="bg-[#f3ede4]">
@@ -324,91 +362,41 @@ function ArtisanSpotlight() {
                     <div className="flex items-center gap-3 mb-4">
                         <div className="w-7 h-px bg-gold" />
                         <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-gold">
-                            The People
+                            The Process
                         </span>
                     </div>
-                    <h2 className="font-yeseva text-dark text-4xl lg:text-5xl leading-[1.15] mb-14">
-                        Artisans of <em className="text-gold not-italic">Titico</em>
+                    <h2 className="font-play text-dark text-4xl lg:text-5xl leading-[1.15] mb-10 lg:mb-14">
+                        From Yarn to <em className="text-gold not-italic">Dispatch</em>
                     </h2>
                 </FadeUp>
 
-                <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-start">
-
-                    {/* Artisan selector list */}
-                    <FadeUp>
-                        <div className="flex flex-col gap-3">
-                            {artisans.map((artisan, i) => (
-                                <button
-                                    key={artisan.name}
-                                    onClick={() => setActiveArtisan(i)}
-                                    className={`group text-left rounded-xl border p-4 transition-all duration-300 ${activeArtisan === i
-                                        ? "border-dark bg-dark"
-                                        : "border-[#d8cfc4] bg-white hover:border-dark/40"
-                                        }`}
-                                >
-                                    <div className="flex items-center gap-4">
-                                        {/* Avatar placeholder */}
-                                        <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-gold/30">
-                                            <Image src={artisan.img} alt={artisan.name} fill className="object-cover" />
-                                        </div>
-                                        <div>
-                                            <div className={`font-yeseva text-lg leading-none mb-1 transition-colors ${activeArtisan === i ? "text-cream" : "text-dark"}`}>
-                                                {artisan.name}
-                                            </div>
-                                            <div className={`font-mono text-[10px] uppercase tracking-widest transition-colors ${activeArtisan === i ? "text-gold" : "text-[#aaa]"}`}>
-                                                {artisan.role}
-                                            </div>
-                                        </div>
-                                        <div className={`ml-auto font-pop text-[11px] shrink-0 transition-colors ${activeArtisan === i ? "text-white/50" : "text-[#bbb]"}`}>
-                                            {artisan.exp}
-                                        </div>
-                                    </div>
-                                </button>
-                            ))}
-                        </div>
-                    </FadeUp>
-
-                    {/* Active artisan detail */}
-                    <FadeUp delay={0.1}>
-                        <motion.div
-                            key={activeArtisan}
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                            {/* Large image */}
-                            <div className="relative aspect-3/4 rounded-2xl overflow-hidden mb-6 group">
-                                <Image
-                                    src={a.img}
-                                    alt={`${a.name} — ${a.role} at Titico Textiles`}
-                                    fill
-                                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                />
-                                <div className="absolute inset-0 bg-linear-to-t from-dark/75 via-dark/10 to-transparent" />
-                                <div className="absolute bottom-0 left-0 right-0 p-6">
-                                    <div className="font-mono text-[9px] uppercase tracking-widest text-gold mb-1">
-                                        {a.exp} experience
-                                    </div>
-                                    <div className="font-yeseva text-cream text-2xl mb-0.5">{a.name}</div>
-                                    <div className="font-pop text-[12px] text-[#c0b8b0]">{a.role}</div>
+                <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0 [scrollbar-width:thin]">
+                    {processSteps.map((step, i) => (
+                        <FadeUp key={step.num} delay={0.05 * i} className="snap-start shrink-0 w-[80vw] max-w-sm lg:w-auto lg:max-w-none">
+                            <article className="group h-full bg-white rounded-2xl overflow-hidden border border-[#e4ddd4] hover:border-gold/40 hover:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.2)] transition-all duration-400">
+                                <div className="relative aspect-[4/3] overflow-hidden">
+                                    <Image
+                                        src={step.image}
+                                        alt={step.name}
+                                        fill
+                                        sizes="(max-width: 1024px) 80vw, 33vw"
+                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                    />
                                 </div>
-                            </div>
-
-                            {/* Quote */}
-                            <div className="relative pl-5 border-l-2 border-gold mb-5">
-                                <p className="font-pop text-[15px] italic text-dark leading-relaxed">
-                                    "{a.quote}"
-                                </p>
-                            </div>
-
-                            {/* Specialty */}
-                            <div>
-                                <div className="font-mono text-[10px] uppercase tracking-widest text-[#aaa] mb-2">Specialises in</div>
-                                <div className="font-pop text-sm text-dark">{a.specialty}</div>
-                            </div>
-                        </motion.div>
-                    </FadeUp>
-
+                                <div className="p-5 lg:p-6">
+                                    <div className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-gold mb-2">
+                                        {step.num}
+                                    </div>
+                                    <h3 className="font-play text-dark text-xl lg:text-2xl leading-snug mb-2">
+                                        {step.name}
+                                    </h3>
+                                    <p className="font-pop font-light text-cont text-sm leading-relaxed">
+                                        {step.body}
+                                    </p>
+                                </div>
+                            </article>
+                        </FadeUp>
+                    ))}
                 </div>
             </Wrapper>
         </Section>
@@ -475,10 +463,10 @@ function FactoryEssay() {
 /* Commitment strip */
 function CommitmentStrip() {
     const items = [
-        { icon: "🌿", title: "Chemical responsibility", body: "REACH-compliant dyes, OEKO-TEX certified inputs. No banned substances, no compromise." },
-        { icon: "💧", title: "Water stewardship", body: "80% of process water is recovered and reused through a closed-loop effluent system." },
-        { icon: "🧑‍🤝‍🧑", title: "Artisan welfare", body: "Above-market wages, year-round employment, and healthcare for all production staff." },
-        { icon: "📋", title: "Full traceability", body: "Each lot code traces back to the warp beam, dye batch, and loom that produced it." },
+        { image: "/images/cards/chemical-responsibility.webp", title: "Chemical responsibility", body: "REACH-compliant dyes, OEKO-TEX certified inputs. No banned substances, no compromise." },
+        { image: "/images/cards/water-stewardship.webp", title: "Water stewardship", body: "80% of process water is recovered and reused through a closed-loop effluent system." },
+        { image: "/images/cards/artisan-welfare.webp", title: "Artisan welfare", body: "Above-market wages, year-round employment, and healthcare for all production staff." },
+        { image: "/images/cards/full-traceability.webp", title: "Full traceability", body: "Each lot code traces back to the warp beam, dye batch, and loom that produced it." },
     ];
 
     return (
@@ -501,12 +489,21 @@ function CommitmentStrip() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                     {items.map((item, i) => (
                         <FadeUp key={i} delay={0.07 * i}>
-                            <div className="border border-white/10 rounded-xl p-6 hover:border-gold/40 transition-all duration-300 group h-full">
-                                <div className="text-3xl mb-4">{item.icon}</div>
-                                <h3 className="font-yeseva text-cream text-xl mb-3 group-hover:text-gold transition-colors duration-300">
-                                    {item.title}
-                                </h3>
-                                <p className="font-pop font-light text-[#a09890] text-sm leading-relaxed">{item.body}</p>
+                            <div className="relative overflow-hidden rounded-xl border border-white/10 hover:border-gold/40 transition-all duration-300 group h-full min-h-[260px]">
+                                <Image
+                                    src={item.image}
+                                    alt=""
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 25vw"
+                                    className="object-cover opacity-35 transition-[transform,opacity] duration-700 ease-out group-hover:opacity-45 group-hover:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:opacity-35"
+                                />
+                                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/50 to-black/35" />
+                                <div className="relative z-10 flex flex-col h-full p-6">
+                                    <h3 className="font-yeseva text-cream text-xl mb-3 group-hover:text-gold transition-colors duration-300">
+                                        {item.title}
+                                    </h3>
+                                    <p className="font-pop font-light text-[#a09890] text-sm leading-relaxed">{item.body}</p>
+                                </div>
                             </div>
                         </FadeUp>
                     ))}
@@ -561,7 +558,7 @@ export default function ManufacturingPage() {
             <LoomTypes />
 
             {/* 5 — Artisan spotlight */}
-            <ArtisanSpotlight />
+            <YarnToDispatch />
 
             {/* 6 — Factory photo essay */}
             <FactoryEssay />
