@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Section from "@/src/components/ui/section";
 import Wrapper from "@/src/components/ui/wrapper";
-import { FadeUp } from "@/src/lib/fade_up";
+import { FadeUp } from "@/src/lib/fade_up"
+import PageCtaButtons from "@/src/components/page_cta_buttons";
 import { stats, materials, steps } from "@/src/constant/craft";
 
 function ParallaxHero() {
@@ -69,11 +70,6 @@ function ParallaxHero() {
                         </p>
                     </motion.div>
                 </div>
-            </div>
-
-            {/* Decorative numeral watermark */}
-            <div className="absolute right-8 bottom-16 font-yeseva text-[20rem] text-white/10 leading-none select-none hidden lg:block pointer-events-none">
-                120
             </div>
 
             {/* Scroll cue */}
@@ -353,14 +349,10 @@ export default function CraftPage() {
                                 <h2 className="font-yeseva text-dark text-3xl lg:text-4xl mb-2">See what the craft produces</h2>
                                 <p className="font-pop font-light text-cont text-base">Browse 500+ fabric SKUs across silk, cotton, linen, and more.</p>
                             </div>
-                            <div className="flex items-center gap-3 shrink-0">
-                                <button className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 bg-dark text-cream rounded hover:bg-[#2e2b26] transition-colors duration-200">
-                                    View Collections
-                                </button>
-                                <button className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 border border-dark text-dark rounded hover:bg-dark hover:text-cream transition-all duration-200">
-                                    Contact Us
-                                </button>
-                            </div>
+                            <PageCtaButtons
+                                secondaryLabel="Contact Us"
+                                secondaryMessage="I would like to get in touch."
+                            />
                         </div>
                     </FadeUp>
                 </Wrapper>
