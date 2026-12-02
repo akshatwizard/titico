@@ -107,7 +107,20 @@ const Footer = () => {
           </AnimatedDiv>
 
           <AnimatedDiv idx={2} className='py-5 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-dark/55'>
-            <p>© {new Date().getFullYear()} Titico Textiles · All rights reserved</p>
+            <div className='flex flex-col gap-1.5 items-center md:items-start text-center md:text-left'>
+              <p>© {new Date().getFullYear()} Titico Exports Private Limited. All rights reserved.</p>
+              <p>
+                Designed and maintained by Wizards Next LLP{' '}
+                <Link
+                  href='https://www.wizards.co.in'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='hover:text-gold transition-colors duration-200 normal-case'
+                >
+                  www.wizards.co.in
+                </Link>
+              </p>
+            </div>
             <div className='flex items-center gap-5'>
               <Link href='/privacy-policy' className='hover:text-gold transition-colors duration-200'>Privacy Policy</Link>
               <span className='text-gold/50'>·</span>
