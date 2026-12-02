@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { z } from 'zod';
+import { clientIp, shouldDrop, silentOk } from '@/src/lib/form_guard';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -25,6 +26,10 @@ const FormSchema = z.object({
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json();
+
+        if (shouldDrop(body as Record<string, unknown>, clientIp(req))) {
+            return silentOk();
+        }
 
         const parsed = FormSchema.safeParse(body);
 
