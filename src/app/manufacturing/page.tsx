@@ -418,13 +418,13 @@ function ArtisanSpotlight() {
 /* Factory photo essay — masonry-style grid */
 function FactoryEssay() {
     const images = [
-        { src: "/images/gallery/titico-swatch-board.webp", alt: "Titico fabric swatch board with stacked linen colour samples", span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-square" },
-        { src: "/images/gallery/floral-curtains.webp", alt: "Floral printed curtain fabrics in rose, yellow, and sage hanging side by side", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/gallery/floral-swatch-closeup.webp", alt: "Close-up of a floral woven swatch at the edge of a sample stack", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/gallery/hands-herringbone-roll.webp", alt: "Hands tying a ribbon around a herringbone fabric roll", span: "lg:col-span-1 lg:row-span-2", aspect: "aspect-[3/5]" },
-        { src: "/images/gallery/swatch-card.webp", alt: "Row of Titico fabric swatch cards hanging in the sample library", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/gallery/colour-swatches.webp", alt: "Stacked colour swatches in beige, aqua, lime, and pink", span: "lg:col-span-1 lg:row-span-1", aspect: "aspect-video" },
-        { src: "/images/gallery/natural-drapes.webp", alt: "Natural textured drapes in beige and ivory hanging together", span: "lg:col-span-1 lg:row-span-2", aspect: "aspect-[3/5]" },
+        { src: "/images/gallery/titico-swatch-board.webp", alt: "Titico fabric swatch board with stacked linen colour samples", span: "col-span-2 row-span-2" },
+        { src: "/images/gallery/hands-herringbone-roll.webp", alt: "Hands tying a ribbon around a herringbone fabric roll", span: "col-span-1 row-span-2" },
+        { src: "/images/gallery/natural-drapes.webp", alt: "Natural textured drapes in beige and ivory hanging together", span: "col-span-1 row-span-2" },
+        { src: "/images/gallery/floral-curtains.webp", alt: "Floral printed curtain fabrics in rose, yellow, and sage hanging side by side", span: "col-span-1 row-span-1" },
+        { src: "/images/gallery/floral-swatch-closeup.webp", alt: "Close-up of a floral woven swatch at the edge of a sample stack", span: "col-span-1 row-span-1" },
+        { src: "/images/gallery/swatch-card.webp", alt: "Row of Titico fabric swatch cards hanging in the sample library", span: "col-span-1 row-span-1" },
+        { src: "/images/gallery/colour-swatches.webp", alt: "Stacked colour swatches in beige, aqua, lime, and pink", span: "col-span-1 row-span-1" },
     ];
 
     return (
@@ -444,17 +444,18 @@ function FactoryEssay() {
 
                 {/* Grid */}
                 <FadeIn>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 auto-rows-auto">
+                    <div className="[container-type:inline-size]">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 grid-flow-dense gap-3 [grid-auto-rows:calc((100cqi-0.75rem)/2)] lg:[grid-auto-rows:calc((100cqi-2.25rem)/4)]">
                         {images.map((img, i) => (
                             <div
                                 key={i}
-                                className={`relative overflow-hidden rounded-xl group ${img.span} ${img.aspect}`}
+                                className={`relative overflow-hidden rounded-xl group h-full min-h-0 ${img.span}`}
                             >
                                 <Image
                                     src={img.src}
                                     alt={img.alt}
                                     fill
-                                    sizes="(max-width: 1024px) 50vw, 50vw"
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
                                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/30 transition-colors duration-500" />
@@ -463,6 +464,7 @@ function FactoryEssay() {
                                 </div>
                             </div>
                         ))}
+                    </div>
                     </div>
                 </FadeIn>
             </Wrapper>
