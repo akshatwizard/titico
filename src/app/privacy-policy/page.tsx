@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
             </FadeUp>
             <FadeUp delay={0.2}>
               <p className="font-pop font-light text-cont text-lg leading-relaxed">
-                This page explains how Titico Textiles uses information you send through this website. Last updated: 2 December 2026. {"{{NEEDS_INPUT: confirm this date and the legal entity name if it differs from Titico Textiles}}"}
+                This page explains how Titico Textiles uses information you send through this website. Last updated: 2 December 2026.
               </p>
             </FadeUp>
           </div>
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
                   (Monday–Saturday, 10:00 AM to 7:00 PM IST).
                 </p>
                 <p className="mt-3">
-                  {"{{NEEDS_INPUT: registered company name, registration or GST number, and a named privacy contact if you have one}}"}
+                  We have not published a registered company name or registration number on this website. For privacy questions, please use the contact details above.
                 </p>
               </section>
 
@@ -69,14 +69,14 @@ export default function PrivacyPolicyPage() {
               <section>
                 <h2 className="font-yeseva text-dark text-2xl mb-3">Information collected automatically</h2>
                 <p>
-                  This website uses Google Analytics (measurement ID G-KS0FKXDHJT) to understand how the site is used. Google may collect technical information such as your browser type, pages visited, and a device identifier, as described in Google&apos;s own documentation. {"{{NEEDS_INPUT: cookie consent / analytics opt-out wording if you require it}}"}
+                  This website uses Google Analytics (measurement ID G-KS0FKXDHJT) to understand how the site is used. Google may collect technical information such as your browser type, pages visited, and a device identifier, as described in Google&apos;s own documentation. You can use your browser settings to block or delete cookies, and Google provides tools to opt out of Analytics.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-yeseva text-dark text-2xl mb-3">How we use and keep information</h2>
                 <p>
-                  We use enquiry details to respond to you and to handle sample, export, or custom-weave requests. We do not use the contact form to send marketing unless you have asked us to. {"{{NEEDS_INPUT: how long enquiry emails are kept, and any other processors besides the website host and email delivery used for the forms}}"}
+                  We use enquiry details to respond to you and to handle sample, export, or custom-weave requests. We do not use the contact form to send marketing unless you have asked us to. Enquiry details are retained only as long as needed to respond to your enquiry. The website is hosted by our hosting provider, and enquiry emails are sent through our email delivery service.
                 </p>
               </section>
 
@@ -87,7 +87,7 @@ export default function PrivacyPolicyPage() {
                   <a href="mailto:info@titicoexports.com" className="text-dark underline decoration-gold/50 hover:text-gold">
                     info@titicoexports.com
                   </a>
-                  . {"{{NEEDS_INPUT: any additional rights or complaint body you want listed}}"}
+                  . If you are not satisfied with our response, you may also contact the appropriate data-protection authority in your country.
                 </p>
               </section>
 

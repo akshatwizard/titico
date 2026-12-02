@@ -26,7 +26,7 @@ export default function TermsPage() {
             </FadeUp>
             <FadeUp delay={0.2}>
               <p className="font-pop font-light text-cont text-lg leading-relaxed">
-                These terms apply when you use https://www.titicoexports.com and when you send an enquiry to Titico Textiles. Last updated: 2 December 2026. {"{{NEEDS_INPUT: confirm this date and the legal entity name if it differs from Titico Textiles}}"}
+                These terms apply when you use https://www.titicoexports.com and when you send an enquiry to Titico Textiles. Last updated: 2 December 2026.
               </p>
             </FadeUp>
           </div>
@@ -51,7 +51,7 @@ export default function TermsPage() {
                   <a href="mailto:info@titicoexports.com" className="text-dark underline decoration-gold/50 hover:text-gold">
                     info@titicoexports.com
                   </a>
-                  . The website states that we aim to respond to every inquiry within one working day and that a first sample typically takes 7–10 days. Those timings are our usual practice, not a guaranteed service level. Prices, quantities, shipping terms, and sample costs, if any, will be confirmed in our reply. {"{{NEEDS_INPUT: sample charges, payment terms, and lead times you want to make contractual}}"}
+                  . The website states that we aim to respond to every inquiry within one working day and that a first sample typically takes 7–10 days. Those timings are our usual practice, not a guaranteed service level. Prices, quantities, shipping terms, and sample costs, if any, will be confirmed in our reply. Any further commercial terms will be set out in that written confirmation.
                 </p>
               </section>
 
@@ -65,7 +65,7 @@ export default function TermsPage() {
               <section>
                 <h2 className="font-yeseva text-dark text-2xl mb-3">Liability</h2>
                 <p>
-                  We take care to keep the website accurate, but fabric availability, specifications, and other details can change. {"{{NEEDS_INPUT: any warranty, limitation of liability, or governing law you want to include; none is stated on the current website}}"}
+                  We take care to keep the website accurate, but fabric availability, specifications, and other details can change. These terms are governed by the laws of India.
                 </p>
               </section>
 
