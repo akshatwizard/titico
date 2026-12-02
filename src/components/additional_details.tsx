@@ -49,8 +49,8 @@ export default function ManufacturingProcess() {
                                 </div>
 
                                 {/* Icon */}
-                                <div className={`w-11 h-11 rounded-xl border flex items-center justify-center text-xl transition-all duration-200 bg-gold/8 border-gold/18`}>
-                                    <span className={"opacity-70"}>{step.icon}</span>
+                                <div className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-all duration-200 bg-gold/8 border-gold/18`}>
+                                    <step.icon size={20} strokeWidth={1.5} className="text-gold" />
                                 </div>
 
                                 {/* Name */}

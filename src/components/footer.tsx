@@ -3,165 +3,123 @@ import Section from './ui/section'
 import Wrapper from './ui/wrapper'
 import AnimatedDiv from './ui/motion_div'
 import Link from 'next/link'
-import { Instagram } from 'lucide-react'
 import Image from 'next/image'
+import { Instagram, Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 
-export default function Footer() {
-
-  const quickLinks = [
-    { label: "Home",        href: "/" },
-    { label: "About",       href: "/legacy" },
-    { label: "Products",    href: "/collections" },
-    { label: "Collections", href: "/collections" },
-    { label: "Contact",     href: "/contact" },
-  ]
-
- const collections = [
-  { label: "Jacquard",   href: "/collections?filter=Jacquard" },
-  { label: "Linen",      href: "/collections?filter=Linen" },
-  { label: "Mulberry",   href: "/collections?filter=Mulberry" },
-  { label: "Technical",  href: "/collections?filter=Technical" },
-  { label: "Polyester",  href: "/collections?filter=Polyester" },
-  { label: "Tussar",     href: "/collections?filter=Tussar" },
-  { label: "Embroidery", href: "/collections?filter=Embroidery" },
-]
-
+const Footer = () => {
   return (
-    <Section className='bg-dark border-t border-white/10'>
+    <Section className='bg-cream border-t border-gold/25'>
       <Wrapper className='pb-0!'>
-        <footer className='w-full py-8'>
-
-          {/* Top Footer */}
-          <div className='grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6 border-b border-white/10 pb-6'>
+        <footer className='w-full pt-4'>
+          <AnimatedDiv idx={1} className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-10 border-b border-gold/25'>
 
             {/* Brand */}
-            <AnimatedDiv idx={0}>
-              <div className='space-y-3'>
+            <div className='flex flex-col gap-4 lg:pr-4'>
+              <Link href='/' className='inline-flex w-fit' aria-label='Titico Textiles home'>
                 <Image
-                  src={"/images/logo/logo.png"}
-                  width={150}
-                  height={64}
-                  alt="Titico Textiles"
-                  className={`w-24 h-auto transition-all duration-300 ease-in-out`}
+                  src='/images/logo/new-logo.png'
+                  width={500}
+                  height={67}
+                  alt='Titico Textiles'
+                  className='h-10 w-auto'
                 />
-                <div>
-                  <h2 className='text-xl text-white tracking-wide'>
-                    TITICO TEXTILES
-                  </h2>
-                  <div className='w-10 h-px bg-gold mt-2'></div>
-                </div>
-                <p className='text-sm leading-6 text-zinc-400 max-w-xs'>
-                  Varanasi, Uttar Pradesh, India
-                  <br />
-                  info@titicoexports.com
-                </p>
-              </div>
-            </AnimatedDiv>
-
-            {/* Quick Links */}
-            <AnimatedDiv idx={1}>
-              <div className='space-y-3'>
-                <div>
-                  <h3 className='uppercase tracking-[0.2em] text-zinc-300'>
-                    Quick Links
-                  </h3>
-                  <div className='w-8 h-px bg-gold/50 mt-2'></div>
-                </div>
-                <ul className='space-y-1.5'>
-                  {quickLinks.map((item, idx) => (
-                    <li key={idx}>
-                      <Link
-                        href={item.href}
-                        className='text-sm text-zinc-400 hover:text-gold transition-colors duration-300'
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </AnimatedDiv>
-
-            {/* Collections */}
-            <AnimatedDiv idx={2}>
-              <div className='space-y-3'>
-                <div>
-                  <h3 className='uppercase tracking-[0.2em] text-zinc-300'>
-                    Collections
-                  </h3>
-                  <div className='w-8 h-px bg-gold/50 mt-2'></div>
-                </div>
-                <ul className='space-y-1.5'>
-                  {collections.map((item, idx) => (
-                    <li key={idx}>
-                      <Link
-                        href={item.href}
-                        className='text-sm text-zinc-400 hover:text-gold transition-colors duration-300'
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </AnimatedDiv>
-
-            {/* Social */}
-            <AnimatedDiv idx={3}>
-              <div className='space-y-3'>
-                <div>
-                  <h3 className='uppercase tracking-[0.2em] text-zinc-300'>
-                    Follow
-                  </h3>
-                  <div className='w-8 h-px bg-gold/50 mt-2'></div>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <Link
-                    href="https://www.instagram.com/titicoexports/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className='w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:text-gold hover:border-gold transition-all duration-300'
-                  >
-                    <Instagram size={15} />
-                    <span className='sr-only'>Instagram</span>
-                  </Link>
-                </div>
-              </div>
-            </AnimatedDiv>
-
-          </div>
-
-          {/* Bottom Footer */}
-          <div className='pt-4 flex md:flex-row flex-col items-center justify-between gap-2'>
-            <p className='text-xs text-zinc-500 text-center md:text-left'>
-              © {new Date().getFullYear()} Titico Textiles · All rights reserved
-            </p>
-            <div className='flex items-center gap-2 text-xs text-zinc-500 flex-wrap justify-center'>
-              <Link
-                href="/privacy-policy"
-                className='hover:text-gold transition-colors duration-300'
-              >
-                Privacy Policy
               </Link>
-              <span className='text-white/10'>•</span>
+              <div className='w-10 h-px bg-gold' />
+              <p className='font-pop text-sm text-sub leading-relaxed max-w-[240px]'>
+                Varanasi, Uttar Pradesh, India
+              </p>
               <Link
-                href="/terms"
-                className='hover:text-gold transition-colors duration-300'
+                href='https://www.instagram.com/titicoexports/'
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label='Follow Titico Exports on Instagram'
+                className='inline-flex items-center gap-2 w-fit mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-dark/70 hover:text-gold transition-colors duration-200'
               >
-                Terms
-              </Link>
-              <span className='text-white/10'>•</span>
-              <Link
-                href="/sitemap.xml"
-                className='hover:text-gold transition-colors duration-300'
-              >
-                Sitemap
+                <span className='flex items-center justify-center w-8 h-8 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors duration-200'>
+                  <Instagram className='w-4 h-4' strokeWidth={1.5} />
+                </span>
+                Instagram
               </Link>
             </div>
-          </div>
 
+            {/* Quick Links */}
+            <div>
+              <h3 className='font-mono text-[11px] uppercase tracking-[0.2em] text-gold mb-3'>
+                Quick Links
+              </h3>
+              <div className='w-8 h-px bg-gold mb-5' />
+              <div className='flex flex-col gap-2.5 font-pop text-sm'>
+                <Link href='/' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Home</Link>
+                <Link href='/legacy' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>About</Link>
+                <Link href='/collections' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Products</Link>
+                <Link href='/collections' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Collections</Link>
+                <Link href='/contact' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Contact</Link>
+              </div>
+            </div>
+
+            {/* Collections */}
+            <div>
+              <h3 className='font-mono text-[11px] uppercase tracking-[0.2em] text-gold mb-3'>
+                Collections
+              </h3>
+              <div className='w-8 h-px bg-gold mb-5' />
+              <div className='flex flex-col gap-2.5 font-pop text-sm'>
+                <Link href='/collections?filter=jacquard' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Jacquard</Link>
+                <Link href='/collections?filter=linen' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Linen</Link>
+                <Link href='/collections?filter=mulberry' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Mulberry</Link>
+                <Link href='/collections?filter=technical' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Technical</Link>
+                <Link href='/collections?filter=polyester' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Polyester</Link>
+                <Link href='/collections?filter=tussar' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Tussar</Link>
+                <Link href='/collections?filter=embroidery' className='text-dark/75 hover:text-gold transition-colors duration-200 w-fit'>Embroidery</Link>
+              </div>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h3 className='font-mono text-[11px] uppercase tracking-[0.2em] text-gold mb-3'>
+                Contact
+              </h3>
+              <div className='w-8 h-px bg-gold mb-5' />
+              <div className='flex flex-col gap-3.5 font-pop text-sm text-dark/75'>
+                <p className='flex gap-2.5 leading-relaxed'>
+                  <MapPin className='w-4 h-4 text-gold shrink-0 mt-0.5' strokeWidth={1.5} />
+                  <span>Weaving Lane, Peeli Kothi,<br />Varanasi – 221001,<br />Uttar Pradesh, India</span>
+                </p>
+                <Link href='mailto:info@titicoexports.com' className='flex gap-2.5 items-start hover:text-gold transition-colors duration-200 w-fit'>
+                  <Mail className='w-4 h-4 text-gold shrink-0 mt-0.5' strokeWidth={1.5} />
+                  info@titicoexports.com
+                </Link>
+                <Link
+                  href='https://wa.me/919554954002'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='flex gap-2.5 items-start hover:text-gold transition-colors duration-200 w-fit'
+                >
+                  <MessageCircle className='w-4 h-4 text-gold shrink-0 mt-0.5' strokeWidth={1.5} />
+                  WhatsApp +91 95549 54002
+                </Link>
+                <Link href='tel:+915422401608' className='flex gap-2.5 items-start hover:text-gold transition-colors duration-200 w-fit'>
+                  <Phone className='w-4 h-4 text-gold shrink-0 mt-0.5' strokeWidth={1.5} />
+                  Office +91 542 240 1608
+                </Link>
+              </div>
+            </div>
+          </AnimatedDiv>
+
+          <AnimatedDiv idx={2} className='py-5 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-dark/55'>
+            <p>© {new Date().getFullYear()} Titico Textiles · All rights reserved</p>
+            <div className='flex items-center gap-5'>
+              <Link href='/privacy-policy' className='hover:text-gold transition-colors duration-200'>Privacy Policy</Link>
+              <span className='text-gold/50'>·</span>
+              <Link href='/terms' className='hover:text-gold transition-colors duration-200'>Terms</Link>
+              <span className='text-gold/50'>·</span>
+              <Link href='/sitemap.xml' className='hover:text-gold transition-colors duration-200'>Sitemap</Link>
+            </div>
+          </AnimatedDiv>
         </footer>
       </Wrapper>
     </Section>
   )
 }
+
+export default Footer
