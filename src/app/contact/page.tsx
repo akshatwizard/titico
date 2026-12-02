@@ -23,8 +23,9 @@ const inquiryTypes = [
 export default function ContactPage() {
     const [formState, setFormState] = useState<FormState>({ phase: "idle" });
     const [form, setForm] = useState({
-        name: "", company: "", email: "", phone: "", country: "", type: "", message: ""
+        name: "", company: "", email: "", phone: "", country: "", type: "", message: "", website: ""
     });
+    const startedAt = useRef(Date.now());
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -35,7 +36,7 @@ export default function ContactPage() {
         setFormState({ phase: "pending" });
 
         try {
-            const { data } = await axios.post("/api/v1/contact", form);
+            const { data } = await axios.post("/api/v1/contact", { ...form, form_started: startedAt.current });
 
             if (!data.success) {
                 setFormState({ phase: "failed", reason: data.error ?? "Something went wrong." });
@@ -191,7 +192,19 @@ export default function ContactPage() {
                                     </p>
                                 </div>
                             ) : (
-                                <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+                                <form onSubmit={handleSubmit} className="relative bg-white rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+                                    <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                                        <label htmlFor="website">Website</label>
+                                        <input
+                                            id="website"
+                                            type="text"
+                                            name="website"
+                                            tabIndex={-1}
+                                            autoComplete="off"
+                                            value={form.website}
+                                            onChange={handleChange}
+                                        />
+                                    </div>
                                     <div>
                                         <div className="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Send an inquiry</div>
                                         <h3 className="font-yeseva text-dark text-2xl">Tell us what you need</h3>

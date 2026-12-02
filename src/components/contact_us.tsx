@@ -26,6 +26,7 @@ type Form = {
     email_address: string;
     phone_no: string;
     message: string;
+    website: string;
 }
 
 type FormState =
@@ -42,9 +43,11 @@ export default function ContactUs({ open, onClose }: Props) {
         company_name: "",
         email_address: "",
         phone_no: "",
-        message: ""
+        message: "",
+        website: ""
     });
     const [state, setState] = useState<FormState>({ phase: "idle" })
+    const startedAt = useRef(Date.now());
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -71,6 +74,7 @@ export default function ContactUs({ open, onClose }: Props) {
 
     useEffect(() => {
         if (open) {
+            startedAt.current = Date.now();
             stopScroll();
         } else startScroll()
 
@@ -106,7 +110,7 @@ export default function ContactUs({ open, onClose }: Props) {
         setState({ phase: "pending" });
 
         try {
-            const { data } = await axios.post("/api/v1/form", formData);
+            const { data } = await axios.post("/api/v1/form", { ...formData, form_started: startedAt.current });
 
             if (!data.success) {
                 setState({ phase: "failed", reason: data.error ?? "Something went wrong." });
@@ -114,7 +118,7 @@ export default function ContactUs({ open, onClose }: Props) {
             }
 
             setState({ phase: "success" });
-            setFormData({ full_name: "", company_name: "", email_address: "", phone_no: "", message: "" });
+            setFormData({ full_name: "", company_name: "", email_address: "", phone_no: "", message: "", website: "" });
 
         } catch (err) {
             if (axios.isAxiosError(err)) {
@@ -277,7 +281,19 @@ export default function ContactUs({ open, onClose }: Props) {
                                     </div>
 
                                     {/* Form */}
-                                    <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+                                    <form className="relative mt-8 space-y-5" onSubmit={handleSubmit}>
+                                        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                                            <label htmlFor="enquiry-website">Website</label>
+                                            <input
+                                                id="enquiry-website"
+                                                type="text"
+                                                name="website"
+                                                tabIndex={-1}
+                                                autoComplete="off"
+                                                value={formData.website}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
 
                                         <div className="grid sm:grid-cols-2 gap-5">
 
