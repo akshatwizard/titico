@@ -226,30 +226,39 @@ export default function LegacyPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {[
                             {
-                                icon: "🏛️",
+                                image: "/images/cards/govt-export-house.webp",
                                 label: "Govt. of India",
                                 title: "One Star Export House",
                                 body: "Recognised by the Government of India for outstanding export performance and established global business presence.",
                             },
                             {
-                                icon: "🏆",
+                                image: "/images/cards/national-export-award.webp",
                                 label: "Prime Minister of India",
                                 title: "National Export Award",
                                 body: "Awarded the National Export Award by the Hon'ble Prime Minister of India in recognition of excellence in textile exports.",
                             },
                             {
-                                icon: "🎖️",
+                                image: "/images/cards/best-export-performance.webp",
                                 label: "President of India",
                                 title: "Best Export Performance Award",
                                 body: "Presented the Best Export Performance Award by His Excellency the President of India for sustained best-in-class performance.",
                             },
                         ].map((award, i) => (
                             <FadeUp key={i} delay={0.08 * i}>
-                                <div className="bg-white rounded-2xl p-7 border border-[#e4ddd4] hover:border-gold/40 hover:shadow-md transition-all duration-300 h-full flex flex-col">
-                                    <div className="text-4xl mb-5">{award.icon}</div>
-                                    <div className="font-mono text-[9px] uppercase tracking-widest text-gold mb-2">{award.label}</div>
-                                    <h3 className="font-yeseva text-dark text-xl mb-3 leading-snug">{award.title}</h3>
-                                    <p className="font-pop font-light text-cont text-sm leading-relaxed flex-1">{award.body}</p>
+                                <div className="relative overflow-hidden rounded-2xl border border-[#e4ddd4] hover:border-gold/40 hover:shadow-md transition-all duration-300 group h-full min-h-[280px] flex flex-col">
+                                    <Image
+                                        src={award.image}
+                                        alt=""
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 33vw"
+                                        className="object-cover opacity-35 transition-[transform,opacity] duration-700 ease-out group-hover:opacity-45 group-hover:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:opacity-35"
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/55 to-black/30" />
+                                    <div className="relative z-10 p-7 flex flex-col h-full">
+                                        <div className="font-mono text-[9px] uppercase tracking-widest text-gold mb-2">{award.label}</div>
+                                        <h3 className="font-yeseva text-cream text-xl mb-3 leading-snug">{award.title}</h3>
+                                        <p className="font-pop font-light text-[#d8d0c6] text-sm leading-relaxed flex-1">{award.body}</p>
+                                    </div>
                                 </div>
                             </FadeUp>
                         ))}
@@ -442,39 +451,48 @@ export default function LegacyPage() {
                         {[
                             {
                                 region: "Americas",
-                                emoji: "🌎",
+                                image: "/images/cards/region-americas.webp",
                                 countries: ["USA", "Canada"],
                             },
                             {
                                 region: "Europe",
-                                emoji: "🌍",
+                                image: "/images/cards/region-europe.webp",
                                 countries: ["UK", "Germany", "France", "Portugal", "Spain", "Greece"],
                             },
                             {
                                 region: "Gulf & Middle East",
-                                emoji: "🕌",
+                                image: "/images/cards/region-gulf.webp",
                                 countries: ["Dubai", "Kuwait", "Jordan"],
                             },
                             {
                                 region: "Asia & Africa",
-                                emoji: "🌏",
+                                image: "/images/cards/region-asia-africa.webp",
                                 countries: ["South Korea", "Japan", "Singapore", "South Africa", "Kenya"],
                             },
                         ].map((r, i) => (
                             <FadeUp key={i} delay={0.07 * i}>
-                                <div className="border border-white/10 rounded-2xl p-6 hover:border-gold/30 transition-colors duration-300 h-full">
-                                    <div className="flex items-center gap-3 mb-5">
-                                        <span className="text-xl">{r.emoji}</span>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-gold">{r.region}</span>
+                                <div className="relative overflow-hidden rounded-2xl border border-white/10 hover:border-gold/30 transition-all duration-300 group h-full min-h-[240px]">
+                                    <Image
+                                        src={r.image}
+                                        alt=""
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, 25vw"
+                                        className="object-cover opacity-35 transition-[transform,opacity] duration-700 ease-out group-hover:opacity-45 group-hover:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:opacity-35"
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/55 to-black/30" />
+                                    <div className="relative z-10 p-6 h-full flex flex-col">
+                                        <div className="flex items-center gap-3 mb-5">
+                                            <span className="font-mono text-[10px] uppercase tracking-widest text-gold">{r.region}</span>
+                                        </div>
+                                        <ul className="space-y-2">
+                                            {r.countries.map((c) => (
+                                                <li key={c} className="flex items-center gap-2.5">
+                                                    <div className="w-1 h-1 rounded-full bg-gold/50 shrink-0" />
+                                                    <span className="font-pop text-sm text-[#c0b8b0]">{c}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                    <ul className="space-y-2">
-                                        {r.countries.map((c) => (
-                                            <li key={c} className="flex items-center gap-2.5">
-                                                <div className="w-1 h-1 rounded-full bg-gold/50 shrink-0" />
-                                                <span className="font-pop text-sm text-[#c0b8b0]">{c}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
                                 </div>
                             </FadeUp>
                         ))}
