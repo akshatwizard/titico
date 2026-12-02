@@ -96,11 +96,13 @@ export default function ManufacturingProcess() {
                 {/* Stats bar */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gold/15 border border-gold/15 rounded-xl overflow-hidden mt-4">
                     {stats.map((s, i) => (
-                        <div key={i} className="bg-white py-5 text-center">
-                            <div className="font-play text-dark text-2xl font-medium">
-                                {s.num}<span className="text-gold">{s.suffix}</span>
+                        <div key={i} className="bg-white py-6 lg:py-7 px-3 text-center">
+                            <div className="font-play text-dark text-3xl md:text-4xl font-medium leading-none tracking-tight">
+                                {s.num}<span className="font-play text-gold">{s.suffix}</span>
                             </div>
-                            <div className="font-mono text-[9px] font-bold tracking-widest uppercase text-sub mt-1">{s.label}</div>
+                            <div className="font-pop text-[12px] md:text-[13px] text-sub mt-2 leading-snug">
+                                {s.label}
+                            </div>
                         </div>
                     ))}
                 </div>
