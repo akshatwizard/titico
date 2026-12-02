@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     description:
       "From yarn sourcing to export packing — explore Titico's 6-stage vertically integrated fabric manufacturing process.",
     url: "https://www.titicoexports.com/manufacturing",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com/manufacturing",

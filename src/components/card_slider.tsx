@@ -50,6 +50,7 @@ export default function CardSlider() {
                             src={item.src}
                             alt={item.name}
                             fill
+                            sizes="240px"
                             className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
 

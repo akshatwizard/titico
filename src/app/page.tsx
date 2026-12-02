@@ -25,6 +25,15 @@ export const metadata: Metadata = {
     description:
       "Manufacturer and exporter of premium silk, linen, jacquard and tussar fabrics from Varanasi, India. 45+ years of textile excellence.",
     url: "https://www.titicoexports.com",
+
+    images: [
+      {
+        url: "/images/logo/new-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Titico Textiles — Premium Fabric Exporters, Varanasi",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.titicoexports.com",

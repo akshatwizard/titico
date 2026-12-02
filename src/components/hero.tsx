@@ -115,6 +115,7 @@ export default function Hero() {
                                                 className='object-cover'
                                                 priority={key === 0}
                                                 fetchPriority={key === 0 ? "high" : "auto"}
+                                                sizes="(min-width: 1024px) 50vw, 100vw"
                                             />
                                             {/* Slide counter overlay */}
                                             <div className='absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 border border-black/5'>

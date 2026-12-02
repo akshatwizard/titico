@@ -3,6 +3,7 @@ import Section from '@/src/components/ui/section';
 import Wrapper from '@/src/components/ui/wrapper';
 import { FadeUp } from '@/src/lib/fade_up';
 import axios from 'axios';
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 
 type FormState =
@@ -110,16 +111,19 @@ export default function ContactPage() {
                                         {
                                             label: "Export Inquiries",
                                             value: "info@titicoexports.com",
+                                            href: "mailto:info@titicoexports.com",
                                             icon: "✉",
                                         },
                                         {
                                             label: "WhatsApp",
                                             value: "+91 95549 54002",
+                                            href: "https://wa.me/919554954002",
                                             icon: "📱",
                                         },
                                         {
                                             label: "Office",
                                             value: "+91-542-2401608",
+                                            href: "tel:+915422401608",
                                             icon: "☎",
                                         },
                                         {
@@ -132,7 +136,17 @@ export default function ContactPage() {
                                             <span className="text-base mt-0.5">{item.icon}</span>
                                             <div>
                                                 <div className="font-mono text-[9px] uppercase tracking-widest text-[#aaa] mb-0.5">{item.label}</div>
-                                                <div className="font-pop text-sm text-dark">{item.value}</div>
+                                                {item.href ? (
+                                                    <a
+                                                        href={item.href}
+                                                        className="font-pop text-sm text-dark hover:text-gold transition-colors duration-200"
+                                                        {...(item.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                                                    >
+                                                        {item.value}
+                                                    </a>
+                                                ) : (
+                                                    <div className="font-pop text-sm text-dark">{item.value}</div>
+                                                )}
                                             </div>
                                         </div>
                                     ))}
@@ -263,7 +277,9 @@ export default function ContactPage() {
                                     </button>
 
                                     <p className="font-pop text-[11px] text-[#aaa] text-center">
-                                        By submitting, you agree to our privacy policy. We never share your details.
+                                        By submitting, you agree to our{" "}
+                                        <Link href="/privacy-policy" className="underline hover:text-gold">privacy policy</Link>
+                                        . We never share your details.
                                     </p>
                                 </form>
                             )}
