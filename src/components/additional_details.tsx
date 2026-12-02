@@ -45,11 +45,11 @@ export default function ManufacturingProcess() {
                                     alt={step.name}
                                     fill
                                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08] group-focus-visible:scale-[1.08] group-active:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100 motion-reduce:group-active:scale-100"
+                                    className="object-cover opacity-35 transition-[transform,opacity] duration-700 ease-out group-hover:opacity-45 group-hover:scale-[1.08] group-focus-visible:opacity-45 group-focus-visible:scale-[1.08] group-active:opacity-45 group-active:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:opacity-35 motion-reduce:group-focus-visible:scale-100 motion-reduce:group-focus-visible:opacity-35 motion-reduce:group-active:scale-100 motion-reduce:group-active:opacity-35"
                                 />
                                 <div
                                     aria-hidden
-                                    className="absolute inset-0 z-[1] bg-gradient-to-t from-black/88 via-black/72 to-black/50 transition-opacity duration-700 group-hover:opacity-80 group-focus-visible:opacity-80 group-active:opacity-80 motion-reduce:transition-none"
+                                    className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/50 to-black/35 transition-opacity duration-700 group-hover:opacity-80 group-focus-visible:opacity-80 group-active:opacity-80 motion-reduce:transition-none"
                                 />
 
                                 <div className="relative z-10 flex flex-col gap-4">
