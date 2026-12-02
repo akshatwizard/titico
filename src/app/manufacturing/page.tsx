@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Section from "@/src/components/ui/section";
 import Wrapper from "@/src/components/ui/wrapper";
-import { numbers, artisans, looms, stages } from "@/src/constant/data";
+import { numbers, artisans, looms, stages } from "@/src/constant/data"
+import PageCtaButtons from "@/src/components/page_cta_buttons";
 import { FadeUp } from "@/src/lib/fade_up";
 
 function FadeIn({
@@ -144,14 +145,43 @@ function ProcessStage({ stage, index }: { stage: typeof stages[0]; index: number
                             </div>
 
                             {/* Fact pills */}
-                            <div className="flex flex-col gap-3 pt-6 border-t border-[#d8cfc4]">
-                                {stage.facts.map((f, i) => (
-                                    <div key={i} className="flex items-center gap-4">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                                        <span className="font-yeseva text-dark text-lg leading-none w-36 shrink-0">{f.value}</span>
-                                        <span className="font-pop text-[12px] text-[#888]">{f.label}{f.note ? ` — ${f.note}` : ""}</span>
-                                    </div>
-                                ))}
+                            <div className="flex flex-col gap-4 pt-6 border-t border-[#d8cfc4]">
+                                {stage.facts.map((f, i) => {
+                                    const processes = f.value.includes("·")
+                                        ? f.value.split("·").map((p) => p.trim()).filter(Boolean)
+                                        : null;
+                                    return (
+                                        <div key={i} className="flex items-start gap-3 sm:gap-4">
+                                            <div className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-2" />
+                                            {processes ? (
+                                                <div className="flex flex-col gap-2 min-w-0">
+                                                    <span className="font-pop text-[13px] text-dark/60 leading-snug">
+                                                        {f.label}{f.note ? ` — ${f.note}` : ""}
+                                                    </span>
+                                                    <div className="flex flex-wrap gap-1.5">
+                                                        {processes.map((p) => (
+                                                            <span
+                                                                key={p}
+                                                                className="font-pop text-[12px] text-dark bg-white/70 border border-gold/30 rounded-full px-2.5 py-1"
+                                                            >
+                                                                {p}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
+                                                    <span className="font-play text-dark text-xl md:text-2xl leading-none shrink-0 sm:w-36">
+                                                        {f.value}
+                                                    </span>
+                                                    <span className="font-pop text-[13px] text-dark/60 leading-snug">
+                                                        {f.label}{f.note ? ` — ${f.note}` : ""}
+                                                    </span>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     </FadeUp>
@@ -498,14 +528,10 @@ function PageCTA() {
                                 Browse 500+ fabric SKUs, or request your first sample in 7–10 days.
                             </p>
                         </div>
-                        <div className="flex items-center gap-3 shrink-0">
-                            <button className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 bg-dark text-cream rounded hover:bg-[#2e2b26] transition-colors duration-200">
-                                View Collections
-                            </button>
-                            <button className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 border border-dark text-dark rounded hover:bg-dark hover:text-cream transition-all duration-200">
-                                Request Sample
-                            </button>
-                        </div>
+                        <PageCtaButtons
+                            secondaryLabel="Request Sample"
+                            secondaryMessage="I would like to request a fabric sample."
+                        />
                     </div>
                 </FadeUp>
             </Wrapper>

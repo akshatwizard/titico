@@ -13,6 +13,7 @@ import {
     Product,
     products,
 } from "@/src/constant/collections_data";
+import ContactUs from "@/src/components/contact_us";
 
 function ParallaxHero() {
     const ref = useRef(null);
@@ -168,7 +169,7 @@ function ImageCarousel({ images, alt }: { images: string[]; alt: string }) {
     );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, onRequestQuote }: { product: Product; onRequestQuote: (name: string) => void }) {
     const [expanded, setExpanded] = useState(false);
 
     const images = product.images?.length ? product.images : [product.img];
@@ -254,7 +255,11 @@ function ProductCard({ product }: { product: Product }) {
 
                 {/* CTA row */}
                 <div className="flex gap-2 mt-1">
-                    <button className="flex-1 font-mono text-[10px] font-semibold tracking-wider uppercase py-2.5 bg-dark text-cream rounded-lg hover:bg-[#2e2b26] active:scale-[0.98] transition-all duration-200">
+                    <button
+                        type="button"
+                        onClick={() => onRequestQuote(product.name)}
+                        className="flex-1 font-mono text-[10px] font-semibold tracking-wider uppercase py-2.5 bg-dark text-cream rounded-lg hover:bg-[#2e2b26] active:scale-[0.98] transition-all duration-200"
+                    >
                         Request Quote
                     </button>
                     <button
@@ -284,9 +289,11 @@ function ProductCard({ product }: { product: Product }) {
 
 // AFTER — split into inner + outer
 
-function CollectionsContent() {
+function CollectionsContent({ onRequestQuote }: { onRequestQuote: (name: string) => void }) {
   const searchParams = useSearchParams();
-  const initialFilter = (searchParams.get("filter") as Category) ?? "All";
+  const rawFilter = searchParams.get("filter");
+  const initialFilter =
+    categories.find((c) => c.toLowerCase() === (rawFilter ?? "").toLowerCase()) ?? "All";
   const [active, setActive] = useState<Category>(initialFilter);
 
   const filtered =
@@ -334,7 +341,7 @@ function CollectionsContent() {
                   delay: i * 0.04,
                 }}
               >
-                <ProductCard product={product} />
+                <ProductCard product={product} onRequestQuote={onRequestQuote} />
               </motion.div>
             ))}
           </motion.div>
@@ -345,6 +352,14 @@ function CollectionsContent() {
 }
 
 export default function CollectionsPage() {
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryMessage, setEnquiryMessage] = useState("");
+
+  const openEnquiry = (message: string) => {
+    setEnquiryMessage(message);
+    setEnquiryOpen(true);
+  };
+
   return (
     <main>
       {/* ── HERO ── */}
@@ -360,7 +375,7 @@ export default function CollectionsPage() {
           </Wrapper>
         </Section>
       }>
-        <CollectionsContent />
+        <CollectionsContent onRequestQuote={(name) => openEnquiry(`I would like a quote for ${name}.`)} />
       </Suspense>
 
       {/* ── CUSTOM ORDERS ── */}
@@ -400,15 +415,20 @@ export default function CollectionsPage() {
                     </li>
                   ))}
                 </ul>
-                <button className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 bg-gold text-dark rounded hover:bg-[#d4ad60] transition-colors duration-200">
+                <button
+                  type="button"
+                  onClick={() => openEnquiry("I would like to request a fabric sample.")}
+                  className="font-mono text-[11px] font-semibold tracking-wide uppercase px-6 py-3.5 bg-gold text-dark rounded hover:bg-[#d4ad60] transition-colors duration-200"
+                >
                   Request a Sample
                 </button>
               </div>
-              <div className="relative h-80 lg:h-auto lg:aspect-square rounded-2xl overflow-hidden">
+              <div className="relative w-full aspect-square rounded-2xl overflow-hidden">
                 <Image
                   src="/images/collections/collections.png"
                   alt="Fabric sampling at Titico"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-br from-dark/30 to-transparent" />
@@ -417,6 +437,11 @@ export default function CollectionsPage() {
           </FadeUp>
         </Wrapper>
       </Section>
+      <ContactUs
+        open={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
+        defaultMessage={enquiryMessage}
+      />
     </main>
   );
 }

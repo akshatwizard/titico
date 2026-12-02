@@ -18,6 +18,7 @@ import axios from "axios"
 type Props = {
     open: boolean;
     onClose: () => void;
+    defaultMessage?: string;
 };
 
 type Form = {
@@ -35,7 +36,7 @@ type FormState =
     | { phase: "success" }
     | { phase: "failed"; reason: string };
 
-export default function ContactUs({ open, onClose }: Props) {
+export default function ContactUs({ open, onClose, defaultMessage }: Props) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const { startScroll, stopScroll } = useLenisControl();
     const [formData, setFormData] = useState<Form>({
@@ -75,13 +76,17 @@ export default function ContactUs({ open, onClose }: Props) {
     useEffect(() => {
         if (open) {
             startedAt.current = Date.now();
+            setState({ phase: "idle" });
+            if (defaultMessage) {
+                setFormData((prev) => ({ ...prev, message: defaultMessage }));
+            }
             stopScroll();
         } else startScroll()
 
         return () => {
             startScroll()
         }
-    }, [open, startScroll, stopScroll])
+    }, [open, defaultMessage, startScroll, stopScroll])
 
 
     function handleChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
